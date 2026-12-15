@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4225
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityinquirydesk.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4225")
+  (:iri-base "https://itonami.cloud/ns/community-inquiry-desk#")
+
+  (class :community-inquiry-desk/InquiryProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:community-inquiry-desk/DomainGovernedArtifact])
+    (:primary-key :community-inquiry-desk/proposalId)
+    (:required [:community-inquiry-desk/proposalId :community-inquiry-desk/submittedAt :community-inquiry-desk/requestText :community-inquiry-desk/isWellFormed :community-inquiry-desk/confidenceScore])
+    (:invariant "Must never produce output beyond registered knowledge expiry; all outputs must pass vocabulary and well-formedness HARD groups.")
+    (:meaning "Cognitive advisory layer that reads out registered information and produces recommendations without inventing or adjudicating."))
+
+  (class :community-inquiry-desk/AdvisoryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-inquiry-desk/DomainGovernedArtifact])
+    (:primary-key :community-inquiry-desk/advisoryId)
+    (:required [:community-inquiry-desk/advisoryId :community-inquiry-desk/generatedAt :community-inquiry-desk/recommendation :community-inquiry-desk/refusalGroup :community-inquiry-desk/isApproved :community-inquiry-desk/proposalId])
+    (:invariant "Four HARD refusal groups (vocabulary, well-formedness, expiry, authority) are non-overridable at any confidence level.")
+    (:meaning "Governance layer that decides commit or hold on advisory records, modeled as a langgraph StateGraph node."))
+
+  (class :community-inquiry-desk/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:community-inquiry-desk/DomainGovernedArtifact])
+    (:primary-key :community-inquiry-desk/decisionId)
+    (:required [:community-inquiry-desk/decisionId :community-inquiry-desk/decidedAt :community-inquiry-desk/outcome :community-inquiry-desk/governorVersion :community-inquiry-desk/requiresHumanApproval :community-inquiry-desk/advisoryId])
+    (:invariant "Entries are append-only with monotonic sequence numbers; no entry may be modified or deleted after recording.")
+    (:meaning "Immutable append-only ledger recording all committed and held actions for full traceability."))
+
+  (class :community-inquiry-desk/LedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-inquiry-desk/DomainGovernedArtifact])
+    (:primary-key :community-inquiry-desk/entryId)
+    (:required [:community-inquiry-desk/entryId :community-inquiry-desk/recordedAt :community-inquiry-desk/actionType :community-inquiry-desk/actorId :community-inquiry-desk/sequenceNumber :community-inquiry-desk/decisionId :community-inquiry-desk/probeId])
+    (:invariant "All probes must satisfy tolerance bounds defined in the spec; out-of-tolerance results must be flagged and logged.")
+    (:meaning "Declarative specification from physics.edn defining expected physical behavior for process-physics solvers."))
+
+  (class :community-inquiry-desk/VocabularyTerm
+    (:extends [:kotoba/Resource])
+    (:implements [:community-inquiry-desk/DomainGovernedArtifact])
+    (:primary-key :community-inquiry-desk/termId)
+    (:required [:community-inquiry-desk/termId :community-inquiry-desk/termName :community-inquiry-desk/isSupported :community-inquiry-desk/isReserved :community-inquiry-desk/registeredAt :community-inquiry-desk/proposalId])
+    (:invariant "Every ledger entry must carry a valid actorId resolved through the identity subsystem; anonymous actions are rejected.")
+    (:meaning "Resolves actor identity for governance and ledger operations, ensuring proper attribution of actions."))
+
+  (class :community-inquiry-desk/PhysicsProbe
+    (:extends [:kotoba/Resource])
+    (:implements [:community-inquiry-desk/DomainGovernedArtifact])
+    (:primary-key :community-inquiry-desk/probeId)
+    (:required [:community-inquiry-desk/probeId :community-inquiry-desk/measuredAt :community-inquiry-desk/probeValue :community-inquiry-desk/isWithinTolerance :community-inquiry-desk/specId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A measurement probe from the kotoba.robotics process-physics solvers, used to validate physical-AI bot behavior against physics.edn specifications."))
+
+  (relation :community-inquiry-desk/proposalAdvisory
+    (:from :community-inquiry-desk/InquiryProposal)
+    (:to :community-inquiry-desk/AdvisoryRecord)
+    (:foreign-key :community-inquiry-desk/proposalId))
+
+  (relation :community-inquiry-desk/advisoryGovernance
+    (:from :community-inquiry-desk/AdvisoryRecord)
+    (:to :community-inquiry-desk/GovernanceDecision)
+    (:foreign-key :community-inquiry-desk/advisoryId))
+
+  (relation :community-inquiry-desk/decisionLedger
+    (:from :community-inquiry-desk/GovernanceDecision)
+    (:to :community-inquiry-desk/LedgerEntry)
+    (:foreign-key :community-inquiry-desk/decisionId))
+
+  (relation :community-inquiry-desk/proposalVocabulary
+    (:from :community-inquiry-desk/InquiryProposal)
+    (:to :community-inquiry-desk/VocabularyTerm)
+    (:foreign-key :community-inquiry-desk/proposalId))
+
+  (relation :community-inquiry-desk/probePhysics
+    (:from :community-inquiry-desk/PhysicsProbe)
+    (:to :community-inquiry-desk/LedgerEntry)
+    (:foreign-key :community-inquiry-desk/probeId))
+
+  (action :community-inquiry-desk/submit-inquiry-proposal
+    (:target :community-inquiry-desk/InquiryProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new InquiryProposal from submitted request text, triggering well-formedness validation."))
+
+  (action :community-inquiry-desk/generate-advisory
+    (:target :community-inquiry-desk/AdvisoryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces an AdvisoryRecord for a given InquiryProposal, applying vocabulary and well-formedness checks."))
+
+  (action :community-inquiry-desk/govern-decision
+    (:target :community-inquiry-desk/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a commit or hold GovernanceDecision on an AdvisoryRecord, with optional human-approval interrupt."))
+
+  (action :community-inquiry-desk/commit-ledger-entry
+    (:target :community-inquiry-desk/LedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit entry to the ledger recording a committed or held action."))
+
+  (action :community-inquiry-desk/register-vocabulary-term
+    (:target :community-inquiry-desk/VocabularyTerm)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new term in the controlled vocabulary, classifying it as supported or reserved."))
+
+  (action :community-inquiry-desk/run-physics-probe
+    (:target :community-inquiry-desk/PhysicsProbe)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a measurement probe against a physics specification and records the result."))
+
+)

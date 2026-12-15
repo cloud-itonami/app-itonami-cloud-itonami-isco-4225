@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-422-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4225",
+  "ontologySha256": "7962fe7312fd27acb9624f9768bbf1e7baf89ca77bd89d77497b2b586f61acfe",
+  "ontologyMetadataSha256": "00131534eb5ffcb0efdc2dd78e0605eb21b0a3414019c149c522799be673715f",
+  "sdkTreeSha256": "2c1ba09748a2b13b0becce122d17adbbd41e5e11339a0cf5ed6ca1a349f2b6e1",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "16498adef6fdea5d8a59ca10724d83b81bd0f30fe1bf7af70e72e90b6c2aa00d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e3a88b43632723cc5f05d562d321c5a02546878f8a328f2f54db892d78ee3f7e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "acf3f7d15808ea78362206d99c805977c408a6e5b3e78b8f8b3de8f4c1f9f73f"
+    },
+    {
+      "path": "sdk/ontology/actions/commitLedgerEntry.ts",
+      "sha256": "dc8904e5426194c895eb4976d0eb6995633a0b5e55c1d90806ca4748e9716f75"
+    },
+    {
+      "path": "sdk/ontology/actions/generateAdvisory.ts",
+      "sha256": "542fbc2c5394420fb89ac01a63592306d3f5c7711b4395b18abc2e720e6e8cf2"
+    },
+    {
+      "path": "sdk/ontology/actions/governDecision.ts",
+      "sha256": "035e3749d6812d44e96bbaa4d677e47a8e06ee5a3106f1625a7e7c6348937266"
+    },
+    {
+      "path": "sdk/ontology/actions/registerVocabularyTerm.ts",
+      "sha256": "da24a824c8daf31b94f5369428141a0202f28274da72b8bb8d57fb6805af9830"
+    },
+    {
+      "path": "sdk/ontology/actions/runPhysicsProbe.ts",
+      "sha256": "74b41b38a2639068f6fd00b208fa1c9cdc2db819e84c09b937e3d61ee6e7ebd6"
+    },
+    {
+      "path": "sdk/ontology/actions/submitInquiryProposal.ts",
+      "sha256": "2e4a56a66b4b6b516cb88c3516b3214ad11dee57643eb611af3fcfb88a5e014d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6fe1796293f87b386fb5a9218fe2cb6d295cf173c040f26c7c1aab61bdd93c68"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "08662a0ce8b43998113f45aef7e26f0871dbc839857c3cc2358418f5b8b7f580"
+    },
+    {
+      "path": "sdk/ontology/objects/AdvisoryRecord.ts",
+      "sha256": "544faf6bb0b84c48cd956c5557dfd4c447a7ff1be966a6d90f7ee948a27cf877"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "344814acba18bcc3859aac7e7aba0c1be955983518bf31e3043dfabf77ee1f00"
+    },
+    {
+      "path": "sdk/ontology/objects/InquiryProposal.ts",
+      "sha256": "788dd3c2a869de8621c9be3985ca4e6f621e0fd6dbfd04ca146637510f19ba32"
+    },
+    {
+      "path": "sdk/ontology/objects/LedgerEntry.ts",
+      "sha256": "970c2b3de4454fc93f4047962fe3b170e7b409bfbf220e7efe33f56d8c5a5e2a"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicsProbe.ts",
+      "sha256": "60dbdab935061268aab7b595c42b058a4741ab241edd5b9854dc2d1f59cc4c4b"
+    },
+    {
+      "path": "sdk/ontology/objects/VocabularyTerm.ts",
+      "sha256": "86da1159ae0cc581826baed6e7be850c29814d6a89a0f22cc5d8613c001b673b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
