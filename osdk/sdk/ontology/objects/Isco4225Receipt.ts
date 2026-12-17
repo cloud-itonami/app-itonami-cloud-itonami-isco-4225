@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdvisoryRecord } from './AdvisoryRecord.js';
-import type { VocabularyTerm } from './VocabularyTerm.js';
+import type { Isco4225SchemeEntry } from './Isco4225SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InquiryProposal {
+export namespace Isco4225Receipt {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWellFormed'
-    | 'proposalId'
-    | 'requestText'
-    | 'submittedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly advisoryRecords: AdvisoryRecord.ObjectSet;
-    readonly vocabularyTerms: VocabularyTerm.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4225SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,27 +70,39 @@ export namespace InquiryProposal {
     /**
      *   property status: active
      *
-     *   display name: 'IsWellFormed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isWellFormed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'ReceiptId'
      */
-    readonly proposalId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RequestText'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestText: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'RootCid'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,38 +115,44 @@ export namespace InquiryProposal {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InquiryProposal, InquiryProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4225Receipt, Isco4225Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InquiryProposal.Props = keyof InquiryProposal.Props,
-  > = $Osdk.Instance<InquiryProposal, OPTIONS, K>;
+    K extends keyof Isco4225Receipt.Props = keyof Isco4225Receipt.Props,
+  > = $Osdk.Instance<Isco4225Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InquiryProposal.Props = keyof InquiryProposal.Props,
+    K extends keyof Isco4225Receipt.Props = keyof Isco4225Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InquiryProposal extends $ObjectTypeDefinition {
+export interface Isco4225Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InquiryProposal';
-  primaryKeyApiName: 'proposalId';
+  apiName: 'Isco4225Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InquiryProposal.ObjectSet;
-    props: InquiryProposal.Props;
-    linksType: InquiryProposal.Links;
-    strictProps: InquiryProposal.StrictProps;
-    requiredProps: 'proposalId';
-    apiName: 'InquiryProposal';
-    description: 'A submitted request for information retrieval from the registered knowledge base, subject to well-formedness and vocabulary checks.';
-    displayName: 'Inquiry Proposal';
+    objectSet: Isco4225Receipt.ObjectSet;
+    props: Isco4225Receipt.Props;
+    linksType: Isco4225Receipt.Links;
+    strictProps: Isco4225Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4225Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4225.';
+    displayName: 'ISCO-4225 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,25 +160,24 @@ export interface InquiryProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advisoryRecords: $ObjectMetadata.Link<AdvisoryRecord, true>;
-      vocabularyTerms: $ObjectMetadata.Link<VocabularyTerm, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco4225SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,27 +205,39 @@ export interface InquiryProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWellFormed'
+       *   display name: 'OntologyVerificationState'
        */
-      isWellFormed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'ReceiptId'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestText'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestText: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'RootCid'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,22 +250,28 @@ export interface InquiryProposal extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InquiryProposal';
+    rid: 'ri.Isco4225Receipt';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InquiryProposal = {
+export const Isco4225Receipt = {
   type: 'object',
-  apiName: 'InquiryProposal',
+  apiName: 'Isco4225Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InquiryProposal',
+    rid: 'ri.Isco4225Receipt',
   },
-} satisfies InquiryProposal & { internalDoNotUseMetadata: { rid: string } } as InquiryProposal;
+} satisfies Isco4225Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4225Receipt;
