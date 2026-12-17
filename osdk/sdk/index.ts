@@ -1,23 +1,16 @@
-export {
-  commitLedgerEntry,
-  generateAdvisory,
-  governDecision,
-  registerVocabularyTerm,
-  runPhysicsProbe,
-  submitInquiryProposal,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AdvisoryRecord,
-  GovernanceDecision,
-  InquiryProposal,
-  LedgerEntry,
-  PhysicsProbe,
-  VocabularyTerm,
+  RepositoryAnchor,
+  Isco4225ConceptNode,
+  Isco4225CrosswalkEdge,
+  Isco4225Receipt,
+  Isco4225SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
